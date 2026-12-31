@@ -1,0 +1,110 @@
+{
+  "manifestVersion": 1,
+  "id": "yg.token-compass",
+  "name": {
+    "default": "Token Compass",
+    "zh-CN": "用量罗盘"
+  },
+  "version": "1.0.0",
+  "publisher": "yg",
+  "repository": "https://github.com/keltux/keltuxPlugins",
+  "description": {
+    "default": "A live token-and-cost compass: a dashboard panel above the chat input shows this session's spend, context pressure, cache hit rate and today's running total, a toolbar sheet lets you set budgets and per-model prices, and three tools let the AI read the report, set a budget and compare costs. Everything is stored in the plugin's own data directory; no extra permission is required.",
+    "zh-CN": "聊天输入框上方的用量罗盘：实时显示本会话花费、上下文压力、缓存命中率与今日累计；工具栏弹层可设预算与按模型单价；另给 AI 三个工具（读报表、设预算、比价）。数据只写在插件自己的数据目录，安装不需要额外授权。"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": {
+    "pluginApi": "^1.1.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "configPage": "pages/config.html",
+  "contributes": {
+    "dashboards": [
+      {
+        "id": "compass",
+        "handler": "dashboard.render",
+        "refreshOn": ["session", "llm", "done", "manual", "button"]
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "compass-toolbar",
+        "slot": "chat.input.toolbar",
+        "title": {
+          "default": "Token compass",
+          "zh-CN": "用量罗盘"
+        },
+        "icon": "compass",
+        "handler": "toolbar.open"
+      }
+    ],
+    "tools": [
+      {
+        "id": "usage_report",
+        "title": {
+          "default": "Token usage report",
+          "zh-CN": "用量报表"
+        },
+        "description": {
+          "default": "Read this plugin's token and cost records: the current session bucket, today's totals, the last 7 days and the saved budget settings. Use it before advising the user about spending.",
+          "zh-CN": "读取本插件的 token 与花费记录：当前会话分桶、今日合计、最近 7 天与已保存的预算设置。回答花费相关问题时先调它。"
+        },
+        "inputSchema": "schemas/usage_report.input.json",
+        "handler": "tools.report"
+      },
+      {
+        "id": "set_budget",
+        "title": {
+          "default": "Set token budget",
+          "zh-CN": "设置预算"
+        },
+        "description": {
+          "default": "Save the daily budget, per-session budget, warning ratio and notification switch for the token compass. Pass 0 to turn a budget off.",
+          "zh-CN": "保存用量罗盘的每日预算、单会话预算、提醒阈值与通知开关。传 0 表示关闭该项预算。"
+        },
+        "inputSchema": "schemas/set_budget.input.json",
+        "handler": "tools.setBudget"
+      },
+      {
+        "id": "cost_compare",
+        "title": {
+          "default": "Compare model cost",
+          "zh-CN": "模型比价"
+        },
+        "description": {
+          "default": "Estimate the cost of a given input/output token volume across the models whose per-million prices the user saved, and say which of them are missing a price.",
+          "zh-CN": "用使用者保存过的每百万单价，估算给定输入/输出 token 量在各模型上的花费，并列出还缺单价的模型。"
+        },
+        "inputSchema": "schemas/cost_compare.input.json",
+        "handler": "tools.compare"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "request-usage",
+        "event": "agent.request.finished",
+        "handler": "hooks.requestFinished"
+      },
+      {
+        "id": "model-watch",
+        "event": "chat.model.changed",
+        "handler": "hooks.modelChanged"
+      },
+      {
+        "id": "session-deleted",
+        "event": "chat.session.deleted",
+        "handler": "hooks.sessionDeleted"
+      },
+      {
+        "id": "app-start",
+        "event": "app.started",
+        "handler": "hooks.appStarted"
+      }
+    ]
+  }
+}

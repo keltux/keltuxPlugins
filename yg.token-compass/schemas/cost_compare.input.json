@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "inputTokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "要估算的输入 token 数。"
+    },
+    "outputTokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "要估算的输出 token 数。"
+    },
+    "cacheTokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "其中按缓存价计费的输入 token 数，默认 0。"
+    }
+  },
+  "required": ["inputTokens", "outputTokens"],
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 14,
+      "description": "最近多少天的日聚合，默认 7。"
+    },
+    "sessionId": {
+      "type": "string",
+      "description": "只看某个会话；省略时返回当前会话与总体汇总。"
+    }
+  },
+  "additionalProperties": false
+}

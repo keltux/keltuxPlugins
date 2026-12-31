@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>用量罗盘 · 配置</title>
+    <link rel="stylesheet" href="/__aicode/theme.css" />
+    <link rel="stylesheet" href="./config.css" />
+  </head>
+  <body>
+    <main class="tc-page">
+      <header class="tc-header">
+        <h1 class="tc-title">用量罗盘</h1>
+        <p class="tc-sub">预算、单价与用量记录都保存在插件自己的数据目录，卸载插件前一直有效。</p>
+      </header>
+
+      <section class="tc-section">
+        <div class="tc-section-title">预算</div>
+        <div class="tc-card">
+          <label class="tc-field">
+            <span class="tc-label">每日预算（美元，0 关闭）</span>
+            <input class="tc-input" id="dailyBudget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" />
+          </label>
+          <label class="tc-field">
+            <span class="tc-label">单会话预算（美元，0 关闭）</span>
+            <input class="tc-input" id="sessionBudget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" />
+          </label>
+          <label class="tc-field">
+            <span class="tc-label">提醒阈值（0.1–1，0.8 表示用掉 80% 时提醒）</span>
+            <input class="tc-input" id="warnRatio" type="number" min="0.1" max="1" step="0.05" inputmode="decimal" placeholder="0.8" />
+          </label>
+          <div class="tc-row">
+            <div class="tc-row-text">
+              <div class="tc-row-title">超预算发系统通知</div>
+              <div class="tc-row-desc">达到阈值与超出时各提醒一次，每天 / 每会话各一次</div>
+            </div>
+            <button class="tc-switch" id="notify" type="button" role="switch" aria-checked="false"></button>
+          </div>
+        </div>
+        <p class="tc-hint">单价在面板卡片里改更快：打开面板 → 「设置预算」。</p>
+      </section>
+
+      <section class="tc-section">
+        <div class="tc-section-title">模型单价（每百万 token，美元）</div>
+        <div id="prices" class="tc-prices"></div>
+        <div class="tc-add">
+          <input class="tc-input tc-grow" id="newModel" maxlength="120" placeholder="模型名，如 claude-sonnet-4" />
+          <button class="tc-btn" id="addPrice" type="button">新增</button>
+        </div>
+        <p class="tc-hint">输入价与输出价都填 0 表示删除该模型单价；缓存读取价留空按输入价 10% 计。</p>
+      </section>
+
+      <section class="tc-section">
+        <div class="tc-section-title">今日与数据</div>
+        <div class="tc-card tc-stats" id="stats">读取中…</div>
+        <div class="tc-actions">
+          <button class="tc-btn primary" id="save" type="button">保存设置</button>
+          <button class="tc-btn" id="export" type="button">导出 JSON 到剪贴板</button>
+          <button class="tc-btn danger" id="clearUsage" type="button">清空用量记录</button>
+          <button class="tc-btn danger" id="clearAll" type="button">清空全部（含设置）</button>
+        </div>
+        <p class="tc-hint">清空用量记录不会动预算与单价；清空全部会连设置一起恢复默认。</p>
+      </section>
+    </main>
+    <script src="/__aicode/aicode.js"></script>
+    <script src="./config.js"></script>
+  </body>
+</html>

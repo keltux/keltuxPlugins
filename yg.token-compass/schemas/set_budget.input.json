@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "dailyBudget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "每日预算（美元）。0 表示关闭每日预算。"
+    },
+    "sessionBudget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "单会话预算（美元）。0 表示关闭单会话预算。"
+    },
+    "warnRatio": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1,
+      "description": "提醒阈值比例，默认 0.8，即用掉 80% 时提醒。"
+    },
+    "notify": {
+      "type": "boolean",
+      "description": "超预算时是否发系统通知。"
+    },
+    "model": {
+      "type": "string",
+      "description": "配合 inputPrice / outputPrice / cachePrice 给某个模型设单价。"
+    },
+    "inputPrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "该模型每百万输入 token 的美元单价。"
+    },
+    "outputPrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "该模型每百万输出 token 的美元单价。"
+    },
+    "cachePrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "该模型每百万缓存读取 token 的美元单价，省略时按输入价的 10% 计。"
+    }
+  },
+  "additionalProperties": false
+}
